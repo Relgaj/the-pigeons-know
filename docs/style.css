@@ -25,6 +25,7 @@ button.plain { background: none; color: var(--navy); box-shadow: none; text-deco
 
 #card { position: absolute; left: 50%; bottom: 3.5%; transform: translateX(-50%); width: min(calc(var(--u) * 82), 94%); background: var(--card); padding: calc(var(--u) * 1.5) calc(var(--u) * 2.2); box-shadow: 3px 6px 12px rgba(40,25,5,.4); display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 2.4); animation: drop .28s cubic-bezier(.2,1.5,.5,1); }
 #card.tall { display: block; }
+#card { max-height: 95%; overflow: auto; }
 #card p { font-size: calc(var(--u) * 2.1); text-wrap: pretty; }
 #card small { display: block; font-size: calc(var(--u) * 1.6); opacity: .74; margin-top: .3em; }
 #card .side { display: flex; gap: calc(var(--u) * 1); flex: none; }
@@ -53,10 +54,10 @@ button.plain { background: none; color: var(--navy); box-shadow: none; text-deco
 #count b { font-weight: 400; color: var(--red); }
 
 /* phones held upright: the picture on top, the words under it */
-@media (max-aspect-ratio: 11/10) {
+@media (max-aspect-ratio: 4/5) {
   #stage { background: var(--cream); }
   #card, #title { bottom: auto; top: calc(var(--under) + 14px); }
-  #card { width: 94%; display: block; }
+  #card { width: 94%; display: block; max-height: calc(100% - var(--under) - 28px); }
   #card .side { margin-top: calc(var(--u) * 1.4); }
   #ledger { top: auto; bottom: 1.5%; left: 3%; width: 94%; transform: none; }
   #ledger li:nth-last-child(n+4) { display: none; }

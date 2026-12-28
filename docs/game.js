@@ -6,7 +6,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // ---- screen ----
 let scale = 1, side = 0, back, houseFront;
 function fit() {
-  const w = innerWidth, h = innerHeight, upright = w / h < 1.1, dpr = Math.min(2, devicePixelRatio || 1);
+  const w = innerWidth, h = innerHeight, upright = w / h <= .8, dpr = Math.min(2, devicePixelRatio || 1);
   const s = upright ? w / W : Math.min(w / W, h / H), ch = H * s;
   side = Math.min(PAD, (w / s - W) / 2);
   const cw = (W + side * 2) * s;
@@ -18,7 +18,7 @@ function fit() {
   view.height = Math.round(ch * dpr);
   scale = s * dpr;
   const root = document.documentElement.style;
-  root.setProperty('--u', (upright ? Math.max(8.4, w / 47) : Math.max(6.4, Math.min(w / 128, h / 80))) + 'px');
+  root.setProperty('--u', (upright ? Math.max(7.6, Math.min(w / 45, (h - ch) / 56)) : Math.max(6.4, Math.min(w / 128, h / 80))) + 'px');
   root.setProperty('--under', ch + 'px');
   back = sheet(W + PAD * 2, H, scale, c => { c.translate(PAD, 0); backdrop(c); });
   houseFront = sheet(W, H, scale, frame);
