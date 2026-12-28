@@ -1,0 +1,19 @@
+{
+  "name": "the-pigeons-know",
+  "version": "1.0.0",
+  "description": "A two minute game about why your crypto wallet is a glass house.",
+  "author": "Relgaj",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "sdk": "node bundle.mjs",
+    "start": "npx serve docs"
+  },
+  "dependencies": {
+    "@anomaorg/anoma-app-sdk": "^2.0.1",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
